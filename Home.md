@@ -1,0 +1,94 @@
+# Torvalds AI Agent Toolkit
+
+**Torvalds** is a local-first AI agent that interacts directly with your operating system and a
+wide range of engineering toolkits — Git, GitHub, PostgreSQL/MySQL, APT, Excel, MikroTik routers,
+Shodan, and more.
+
+> **Philosophy:** *Tool-first.* Always call a real tool for calculations, file operations and SQL.
+> Never simulate a result.
+
+Everything runs on your own hardware. The chat model and the embedding model are served by a local
+[Ollama](https://ollama.com) instance — no prompt, file or command ever leaves the machine, and
+there is no cloud API fallback.
+
+---
+
+## Pages
+
+| Page | What it covers |
+|---|---|
+| [Installation](Installation) | Clone, virtualenv, dependencies, Ollama, models |
+| [Configuration](Configuration) | LLM, database, cache, statistics, HITL, context guard |
+| [Toolkits](Toolkits) | Every toolkit and what it can do |
+| [Usage](Usage) | Runtime commands, chat sessions, router and Shodan commands |
+| [Architecture](Architecture) | Orchestrators, components, event flow, project layout |
+| [Database](Database) | PostgreSQL setup, the schema, and Sqitch migrations |
+| [Contributing](Contributing) | Branching, commit style, the self-development workflow |
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/KostiantynBushko/agent-torvalds.git
+cd agent-torvalds
+
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
+
+# Two local models — see the Installation page
+ollama pull richardyoung/qwen3.6-27b-abliterated:Q4_K_M   # chat + tool calling
+ollama pull nomic-embed-text                               # embeddings
+
+python agent-torvalds.py
+```
+
+Then just ask for something:
+
+```
+> What is the current directory?
+> List the open pull requests.
+> Install the ripgrep package.
+> Show me the tables in the PostgreSQL database.
+```
+
+---
+
+## What makes it different
+
+| Capability | Detail |
+|---|---|
+| **Local-first LLM** | Chat and embedding models from a local Ollama server. Nothing leaves the machine. |
+| **Real tool execution** | Shell, PowerShell, SQL, Git, GitHub API, package managers, network devices. |
+| **Human-in-the-Loop** | The agent can stop and ask you a question. Default timeout is `-1` — it waits for you indefinitely. |
+| **Persistent chat memory** | Conversations survive restarts, isolated per session and per user. |
+| **On-demand tool loading** | Semantic retrieval keeps the context window small instead of loading every tool. |
+| **Optional context guard** | `--context-guard-on` trims the prompt to the model's real window. Off by default. |
+| **Per-request statistics** | Token usage, timing, tool calls and errors, rendered with Rich. |
+| **Project awareness** | Register projects, get tool recommendations and per-project context injected into the prompt. |
+| **Multi-window TUI** | `agent-torvalds-mw.py` — a multi-pane Rich console with parallel workflows. |
+| **Router control** | MikroTik RouterOS over SSH, with risk-classified writes and approval for destructive changes. |
+
+---
+
+## Safety posture
+
+- Destructive router changes require **explicit human approval** and take an automatic `/export`
+  backup first.
+- The agent operates in a **self-development clone** for its own modifications — it never writes
+  to the main repository.
+- The PostgreSQL credentials live in `db_toolkit_config.yaml`, which is not committed with real
+  secrets.
+
+---
+
+## Repository
+
+| Resource | Link |
+|---|---|
+| Source | [github.com/KostiantynBushko/agent-torvalds](https://github.com/KostiantynBushko/agent-torvalds) |
+| Issues | [Issues](https://github.com/KostiantynBushko/agent-torvalds/issues) |
+| Changelog | [CHANGELOG.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/CHANGELOG.md) |
+| License | MIT |
