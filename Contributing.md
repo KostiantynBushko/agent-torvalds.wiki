@@ -14,6 +14,27 @@ Contributions are welcome.
 
 ---
 
+## The wiki is a submodule
+
+This wiki is its own repository — `agent-torvalds.wiki.git` — and it is carried in the project as a
+**submodule** at `wiki/`. The pages are therefore versioned next to the code they describe, and a
+change to a page is a change to the submodule.
+
+To work on a page:
+
+```bash
+git submodule update --init wiki      # once, on a fresh clone
+cd wiki
+git checkout -b docs/<topic>
+# ...edit the pages...
+git commit -am "docs: <what changed>"
+git push origin docs/<topic>
+```
+
+Then open a pull request **against the wiki repository**, and the submodule pointer in the main
+repository is updated separately. The wiki's own pages link to each other by name — `](Home)`,
+`](Toolkits)` — which works on the wiki site and inside the submodule alike.
+
 ## Branching
 
 Work on a feature branch, never directly on `master`:

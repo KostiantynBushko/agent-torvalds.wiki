@@ -18,6 +18,7 @@ there is no cloud API fallback.
 | Page | What it covers |
 |---|---|
 | [Installation](Installation) | Clone, virtualenv, dependencies, Ollama, models |
+| [Deployment](Deployment) | The one-command install: the script, its phases, its `.env` |
 | [Configuration](Configuration) | LLM, database, cache, statistics, HITL, context guard |
 | [Toolkits](Toolkits) | Every toolkit and what it can do |
 | [Usage](Usage) | Runtime commands, chat sessions, router and Shodan commands |
@@ -69,6 +70,7 @@ Then just ask for something:
 | **Per-request statistics** | Token usage, timing, tool calls and errors, rendered with Rich. |
 | **Project awareness** | Register projects, get tool recommendations and per-project context injected into the prompt. |
 | **Multi-window TUI** | `agent-torvalds-mw.py` — a multi-pane Rich console with parallel workflows. |
+| **One-command installation** | `deploy/deploy-torvalds.sh` — the system packages, the virtual environment, Ollama, the database and the `.env`, on a machine that does not have Python yet. See the [Deployment](Deployment) page. |
 | **Router control** | MikroTik RouterOS over SSH, with risk-classified writes and approval for destructive changes. |
 
 ---
@@ -91,4 +93,10 @@ Then just ask for something:
 | Source | [github.com/KostiantynBushko/agent-torvalds](https://github.com/KostiantynBushko/agent-torvalds) |
 | Issues | [Issues](https://github.com/KostiantynBushko/agent-torvalds/issues) |
 | Changelog | [CHANGELOG.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/CHANGELOG.md) |
+| Deployment guide | [DEPLOYMENT.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/DEPLOYMENT.md) |
+| The deployment script | [deploy/README.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/deploy/README.md) |
+| Local LLM setup | [docs/ollama-setup.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/ollama-setup.md) |
+| MikroTik RouterOS Toolkit | [docs/mikrotik-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/mikrotik-toolkit.md) |
+| Shodan Toolkit | [docs/shodan-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/shodan-toolkit.md) |
+| The self-development rules | [SELF_DEVELOPMENT_RULES.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/SELF_DEVELOPMENT_RULES.md) |
 | License | MIT |

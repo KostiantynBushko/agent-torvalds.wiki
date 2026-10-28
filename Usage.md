@@ -1,5 +1,12 @@
 # Usage
 
+The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Architecture](Architecture) ·
+[Database](Database) · [Contributing](Contributing)
+
+The source of all of it is
+[github.com/KostiantynBushko/agent-torvalds](https://github.com/KostiantynBushko/agent-torvalds).
+
 ---
 
 ## Runtime commands
@@ -140,6 +147,11 @@ status = get_cache_status()
 ```
 > Show the health of the core-router target, and back up its configuration first.
 ```
+
+### Deployment
+
+The agent can install itself. See the [Deployment](Deployment) page for the one command, the eight
+phases and the `.env` it writes.
 
 ---
 

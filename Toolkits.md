@@ -12,21 +12,23 @@ can be avoided) plus a thin adapter that exposes the functions to the agent.
 
 | Toolkit | Path | What it does |
 |---|---|---|
-| **OS** | `toolkits/os-toolkit/` | File-system browsing, read/write/move/delete, permissions, system info |
-| **Linux** | `toolkits/linux-toolkit/` | Shell command execution with timeout and error handling |
-| **Windows** | `toolkits/windows-toolkit/` | PowerShell command execution and system inspection |
-| **Git** | `toolkits/git-toolkit/` | init, add, commit, push, branches, changelog generation |
-| **GitHub** | `toolkits/github-toolkit/` | Full PR lifecycle — create, review, comment, merge, authentication |
-| **APT** | `toolkits/apt-toolkit/` | Interactive package installation with sudo handling and multiple password methods |
-| **Database** | `toolkits/db-toolkit/` | SQL query execution for PostgreSQL and MySQL |
-| **Excel** | `toolkits/xlsx-toolkit/` | Read, write and modify `.xlsx` workbooks |
-| **Data Analysis** | `toolkits/data-analysis-toolkit/` | Pandas-powered read, summarise, filter, aggregate, pivot |
-| **Math** | `toolkits/math-toolkit/` | Dependency-free numerical operations |
-| **MikroTik RouterOS** | `toolkits/MikroTik-RouterOS/` | Router inspection and configuration over SSH, with a gated write path |
-| **Shodan** | `toolkits/shodan-toolkit/` | Internet-exposure reconnaissance — host search, ports, DNS, honeypots |
+| **OS** | [`toolkits/os-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/os-toolkit/) | File-system browsing, read/write/move/delete, permissions, system info |
+| **Linux** | [`toolkits/linux-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/linux-toolkit/) | Shell command execution with timeout and error handling |
+| **Windows** | [`toolkits/windows-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/windows-toolkit/) | PowerShell command execution and system inspection |
+| **Git** | [`toolkits/git-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/git-toolkit/) | init, add, commit, push, branches, changelog generation |
+| **GitHub** | [`toolkits/github-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/github-toolkit/) | Full PR lifecycle — create, review, comment, merge, authentication |
+| **APT** | [`toolkits/apt-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/apt-toolkit/) | Interactive package installation with sudo handling and multiple password methods |
+| **Database** | [`toolkits/db-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/db-toolkit/) | SQL query execution for PostgreSQL and MySQL |
+| **Excel** | [`toolkits/xlsx-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/xlsx-toolkit/) | Read, write and modify `.xlsx` workbooks |
+| **Data Analysis** | [`toolkits/data-analysis-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/data-analysis-toolkit/) | Pandas-powered read, summarise, filter, aggregate, pivot |
+| **Math** | [`toolkits/math-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/math-toolkit/) | Dependency-free numerical operations |
+| **MikroTik RouterOS** | [`toolkits/MikroTik-RouterOS/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/MikroTik-RouterOS/) | Router inspection and configuration over SSH, with a gated write path |
+| **Shodan** | [`toolkits/shodan-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/shodan-toolkit/) | Internet-exposure reconnaissance — host search, ports, DNS, honeypots |
 
-Each has its own README with the full function reference, for example
-[`toolkits/os-toolkit/README.md`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/os-toolkit/README.md).
+Each has its own README with the full function reference — the **Path** column links to the
+folder, and the folder's README is the reference. Two of them have an end-user guide as well:
+the [MikroTik RouterOS Toolkit](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/mikrotik-toolkit.md)
+and the [Shodan Toolkit](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/shodan-toolkit.md).
 
 ---
 

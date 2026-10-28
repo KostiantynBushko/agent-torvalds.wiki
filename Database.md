@@ -4,6 +4,15 @@ Torvalds uses PostgreSQL for chat memory and session management. The MySQL conne
 `db_toolkit_config.yaml` is only there for the database *toolkit* — the agent's own state lives in
 PostgreSQL.
 
+The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [Architecture](Architecture) ·
+[Database](Database) · [Contributing](Contributing)
+
+The schema itself is
+[`setup_postgres_db.sql`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/setup_postgres_db.sql),
+and the connection settings are in
+[`db_toolkit_config.yaml`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/db_toolkit_config.yaml).
+
 ---
 
 ## The two databases

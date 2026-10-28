@@ -24,6 +24,10 @@ git clone https://github.com/KostiantynBushko/agent-torvalds.git
 cd agent-torvalds
 ```
 
+> **Or let the script do the whole thing.** `deploy/deploy-torvalds.sh` performs the system packages,
+> the virtual environment, Ollama with the models and a starter `.env` in one pass — on a machine
+> that does not have Python either. See the [Deployment](Deployment) page.
+
 ---
 
 ## 2. Create a virtual environment

@@ -3,6 +3,10 @@
 Torvalds is a **LlamaIndex `FunctionAgent`** wrapped in a console application. This page explains how
 the pieces fit together.
 
+The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [Architecture](Architecture) ·
+[Database](Database) · [Contributing](Contributing)
+
 ---
 
 ## The two orchestrators
@@ -79,7 +83,6 @@ agent-torvalds/
 ├── agent_cache_system.py        # Persistent cache for operational context
 ├── agent_tool_retriever.py      # On-demand semantic tool loading
 ├── agent_tool_selection.py      # Interactive tool category selection
-├── agent_chat_memory.py         # Chat memory module with LlamaIndex
 ├── spinner_manager.py           # Global console spinner management
 ├── db_toolkit_config.yaml       # Database configuration
 ├── setup_postgres_db.sql        # Database bootstrap
@@ -133,11 +136,21 @@ agent-torvalds/
 │   ├── settings.py              #   Per-user settings
 │   ├── backend/  commands/  storage/
 │
+├── deploy/                      # The deployment scripts
+│   ├── README.md                #   What the folder holds, and its contract
+│   ├── deploy-torvalds.sh       #   The automated deployment script
+│   └── tests/                   #   Eleven invariants, and the proof that they catch drifts
+│
+├── wiki/                        # The long-form documentation - a submodule of agent-torvalds.wiki.git
 ├── docs/                        # Documentation and proposals
 ├── investigate/                 # Investigation reports and proposals
 ├── tests/                       # Test suite
-└── scripts/                     # Helper scripts
+└── scripts/                     # The CI test gate and the HITL test scripts
 ```
+
+The chat memory lives in `chat_manager/` alone: the legacy `agent_chat_memory.py` compatibility
+layer was removed once the SQLite fallback made it unnecessary, so the manager is the only source of
+a memory buffer and an in-memory buffer is the last resort.
 
 > **Toolkits vs components.** The `*_toolkit.py` modules expose the functions the agent *calls*.
 > The `components/` folder holds internal helpers that *support* the agent's infrastructure — the
@@ -176,6 +189,23 @@ from the real behaviour. Feature flags (`hitl`, `chat_history`, `project_manager
 | `state_bridge.py` | Shared state bridge |
 
 ---
+
+## Deployment
+
+The `deploy/` folder holds the deployment scripts, and the script installs the whole stack in one
+pass — the system packages, the Python virtual environment, Ollama with both models, the database
+schema and a starter `.env`. It runs on a machine that does not have Python yet: the interpreter is
+one of the things it installs.
+
+The folder is guarded by eleven invariants and the proof that the harness catches eleven deliberate
+drifts. The [Deployment](Deployment) page has the phases, the options and the contract.
+
+## The wiki
+
+The long-form documentation — this wiki — is its own repository
+(`agent-torvalds.wiki.git`) and is carried in the project as a **submodule**, so the pages are
+versioned next to the code they describe. A plain `git clone` leaves the directory empty;
+`git clone --recurse-submodules` brings the pages with it.
 
 ## Statistics and telemetry
 

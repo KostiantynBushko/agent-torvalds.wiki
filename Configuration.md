@@ -1,5 +1,9 @@
 # Configuration
 
+The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [Architecture](Architecture) ·
+[Database](Database) · [Contributing](Contributing)
+
 Every setting has a default that works out of the box. This page lists the ones you are most
 likely to change.
 
@@ -165,3 +169,27 @@ always an error.
 | `TORVALDS_HITL_TIMEOUT` | HITL timeout in seconds |
 | `SHODAN_API_KEY` | Shodan API key |
 | `GITHUB_TOKEN` | GitHub API token for the GitHub toolkit |
+
+The **complete** reference is in the
+[README's configuration section](https://github.com/KostiantynBushko/agent-torvalds#configuration).
+This page carries the short list; the README carries every variable, with its default and its
+description.
+
+---
+
+## The `.env` file
+
+The agent reads its configuration from the environment, and the deployment script writes a starter
+`.env` with the variables the agent **actually reads**:
+
+| Variable | What it is |
+|---|---|
+| `TORVALDS_MODEL` | the chat model |
+| `TORVALDS_OLLAMA_HOST` | the Ollama endpoint |
+| `TORVALDS_EMBEDDING_MODEL` | written for reference only — the retriever hard-codes `nomic-embed-text` |
+
+An earlier version of the script wrote `TORVALDS_CHAT_MODEL` and `TORVALDS_OLLAMA_BASE_URL`, and the
+agent read neither — so the `.env` it produced configured nothing. The names above are the ones in
+`components/ollama_config.py` and in the orchestrators.
+
+See the [Deployment](Deployment) page for the script that writes it.
