@@ -83,7 +83,6 @@ agent-torvalds/
 ├── agent_cache_system.py        # Persistent cache for operational context
 ├── agent_tool_retriever.py      # On-demand semantic tool loading
 ├── agent_tool_selection.py      # Interactive tool category selection
-├── spinner_manager.py           # Global console spinner management
 ├── db_toolkit_config.yaml       # Database configuration
 ├── setup_postgres_db.sql        # Database bootstrap
 ├── requirements.txt             # Dependencies
@@ -210,5 +209,5 @@ versioned next to the code they describe. A plain `git clone` leaves the directo
 ## Statistics and telemetry
 
 `components/stats_handler.py` collects per-request data — token usage, wall-clock timing, tool
-invocations and errors — and `spinner_manager.py` manages the console spinner. The result is
+invocations and errors — and `components/spinner_controller.py` manages the console spinner. The result is
 rendered with Rich after each request and summarised by `\stats`.
