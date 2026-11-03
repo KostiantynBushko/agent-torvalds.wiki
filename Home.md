@@ -24,7 +24,7 @@ there is no cloud API fallback.
 | [Usage](Usage) | Runtime commands, chat sessions, router and Shodan commands |
 | [Architecture](Architecture) | Orchestrators, components, event flow, project layout |
 | [Database](Database) | PostgreSQL setup, the schema, and Sqitch migrations |
-| [Contributing](Contributing) | Branching, commit style, the self-development workflow |
+| [Contributing](Contributing) | Branching, commit style, the development workflow |
 
 ---
 
@@ -79,8 +79,8 @@ Then just ask for something:
 
 - Destructive router changes require **explicit human approval** and take an automatic `/export`
   backup first.
-- The agent operates in a **self-development clone** for its own modifications — it never writes
-  to the main repository.
+- The agent modifies the repository on a **branch of its own**, and a commit or a push needs the
+  operator's approval.
 - The PostgreSQL credentials live in `db_toolkit_config.yaml`, which is not committed with real
   secrets.
 
@@ -98,5 +98,5 @@ Then just ask for something:
 | Local LLM setup | [docs/ollama-setup.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/ollama-setup.md) |
 | MikroTik RouterOS Toolkit | [docs/mikrotik-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/mikrotik-toolkit.md) |
 | Shodan Toolkit | [docs/shodan-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/shodan-toolkit.md) |
-| The self-development rules | [SELF_DEVELOPMENT_RULES.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/SELF_DEVELOPMENT_RULES.md) |
+| The development rules | [DEVELOPMENT_RULES.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/DEVELOPMENT_RULES.md) |
 | License | MIT |

@@ -78,7 +78,7 @@ The scope is optional:
 ```
 feat: add MikroTik RouterOS toolkit
 fix: make Human-in-the-Loop actually work (round-trip via the workflows HITL mechanism) (#20)
-docs: record the Claude purge and the SHA refresh in the self-development rules (#60)
+docs: record the Claude purge and the SHA refresh in the development rules (#60)
 ```
 
 The history is **squash-merged**, so the pull-request title becomes the final commit subject.
@@ -113,24 +113,22 @@ The dependency set is pinned in `requirements-ci.lock` for a reproducible CI env
 ## The agent's own development workflow
 
 Torvalds can modify its own codebase, and the rules for that are recorded in
-[`SELF_DEVELOPMENT_RULES.md`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/SELF_DEVELOPMENT_RULES.md).
+[`DEVELOPMENT_RULES.md`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/DEVELOPMENT_RULES.md).
 
 The short version:
 
-1. **All self-modifications go in `./self-development`** — a separate clone of the repository that
-   is git-ignored by the main working tree.
-2. **Never modify the main repository directly** — work in the clone.
-3. **Own a branch per task** in the clone.
+1. **The agent works in the working copy it is running in** — there is no separate clone any more.
+2. **It owns a branch per task** — the work is reviewable, and it reaches `master` through a pull
+   request or through the operator merging the branch.
+3. **A commit or a push needs the operator's approval** — the agent shows the diff and asks first.
 4. **The rules persist** — they live in committed source, so they survive across sessions.
 
 Before finishing:
 
 ```bash
 cd /path/to/agent-torvalds
-git status --short          # must show nothing from the self-development task
-
-cd self-development
-git status --short          # shows the self-development work
+git status --short          # the agent's work, on its own branch
+git diff --stat             # the summary shown to the operator before a commit
 ```
 
 ---
@@ -144,7 +142,7 @@ git status --short          # shows the self-development work
 | `investigate/` | Investigation reports and proposals |
 | `wiki/` | The GitHub wiki — see the [Home](Home) page for the page map |
 | `CHANGELOG.md` | The version history |
-| `SELF_DEVELOPMENT_RULES.md` | The self-development workflow and its history |
+| `DEVELOPMENT_RULES.md` | The development workflow and its history |
 
 ---
 

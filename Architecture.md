@@ -58,7 +58,7 @@ The prompt is assembled at runtime rather than being a constant string:
   active project context, tool recommendations and any per-project custom instructions.
 - `components/ollama_config.py` resolves the Ollama endpoint (`TORVALDS_OLLAMA_HOST`).
 
-The prompt carries the agent's operating principles and the self-development rules, so the
+The prompt carries the agent's operating principles and the development rules, so the
 behaviour is identical in every run.
 
 ---
