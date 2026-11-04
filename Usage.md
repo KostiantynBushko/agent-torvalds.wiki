@@ -182,6 +182,17 @@ python agent-torvalds.py --no-stats      # disable the per-request render
 Use `\stats` to view the historical summary — token usage, timing, tool invocations and error
 tracking.
 
+The size of the prompt is logged with every request to the model, so the context is seen to grow
+before it overflows:
+
+```
+Context: 12 messages, 1,200 tokens, 4.5 KB, 14.6% of the 8,192-token window
+```
+
+```bash
+python agent-torvalds.py --no-context-log    # do not write that line
+```
+
 ---
 
 ## Tool loading

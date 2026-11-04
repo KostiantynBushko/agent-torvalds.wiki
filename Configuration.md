@@ -72,6 +72,7 @@ The PostgreSQL database itself is created by `setup_postgres_db.sql` — see the
 | `--prompt-template FILE` | Use a custom system-prompt template |
 | `--no-prompt-injection` | Do not inject runtime/project context into the prompt |
 | `--auto-scan` | Scan and register projects without asking |
+| `--no-context-log` | Do not log the size of the prompt with every request to the model |
 
 ---
 
@@ -110,6 +111,29 @@ python agent-torvalds.py --context-guard-on
 > much smaller one (for example 8192). The debug log records the window the *server* actually uses.
 > The agent's own debug log renders the prompt as readable text rather than a Python `repr`, so you
 > can see exactly what was sent.
+
+---
+
+## The size of the context
+
+The agent logs the size of the prompt **before every request to the model**:
+
+```
+Context: 12 messages, 1,200 tokens, 4.5 KB, 14.6% of the 8,192-token window
+```
+
+The prompt is the chat memory (the system prompt, the history of the session, the request of the
+user) plus the scratchpad of the run (the assistant turns that asked for a tool, and the tool
+results that answered them).  The tokens are counted with the tokenizer the chat memory itself
+uses; the bytes are the UTF-8 bytes of the text of the prompt.  The tool schemas travel with every
+request too, and they are counted separately.
+
+| Setting | How |
+|---|---|
+| Off | `--no-context-log`, `logging.context_size = false`, or `TORVALDS_LOG_CONTEXT_SIZE=false` |
+
+The line is written whether the context guard trimmed the prompt or not — the operator has to see
+the context grow *before* the guard is needed.
 
 ---
 

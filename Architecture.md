@@ -70,6 +70,7 @@ behaviour is identical in every run.
 | `agent_tool_retriever.py` | Semantic tool retrieval — only relevant tools enter the prompt. |
 | `agent_cache_system.py` | Persistent cache of operational context across sessions. |
 | Context guard | Optional (`--context-guard-on`) trimming of the prompt to the model's real window, keeping the newest turns so the agent cannot loop. |
+| Context metrics | The size of the prompt — messages, tokens, bytes — is logged before every request to the model, so the context is seen to grow before it overflows. |
 
 ---
 
