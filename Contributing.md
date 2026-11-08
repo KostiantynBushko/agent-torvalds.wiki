@@ -110,14 +110,15 @@ The dependency set is pinned in `requirements-ci.lock` for a reproducible CI env
 
 ---
 
-## The agent's own development workflow
+## The development workflow
 
-Torvalds can modify its own codebase, and the rules for that are recorded in
+The agent works on the codebase it is running in, and the rules for that are
+recorded in
 [`DEVELOPMENT_RULES.md`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/DEVELOPMENT_RULES.md).
 
 The short version:
 
-1. **The agent works in the working copy it is running in** — there is no separate clone any more.
+1. **The work happens in the working copy the agent is running in** — on a branch of its own.
 2. **It owns a branch per task** — the work is reviewable, and it reaches `master` through a pull
    request or through the operator merging the branch.
 3. **A commit or a push needs the operator's approval** — the agent shows the diff and asks first.
