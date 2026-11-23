@@ -1,7 +1,7 @@
 # Configuration
 
 The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
-[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [Architecture](Architecture) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [TUI](TUI) · [Architecture](Architecture) ·
 [Database](Database) · [Contributing](Contributing)
 
 Every setting has a default that works out of the box. This page lists the ones you are most

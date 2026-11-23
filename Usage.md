@@ -1,7 +1,7 @@
 # Usage
 
 The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
-[Configuration](Configuration) · [Toolkits](Toolkits) · [Architecture](Architecture) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [TUI](TUI) · [Architecture](Architecture) ·
 [Database](Database) · [Contributing](Contributing)
 
 The source of all of it is

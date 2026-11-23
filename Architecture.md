@@ -4,7 +4,7 @@ Torvalds is a **LlamaIndex `FunctionAgent`** wrapped in a console application. T
 the pieces fit together.
 
 The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deployment](Deployment) ·
-[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [Architecture](Architecture) ·
+[Configuration](Configuration) · [Toolkits](Toolkits) · [Usage](Usage) · [TUI](TUI) · [Architecture](Architecture) ·
 [Database](Database) · [Contributing](Contributing)
 
 ---
@@ -186,7 +186,17 @@ from the real behaviour. Feature flags (`hitl`, `chat_history`, `project_manager
 | `telemetry_view.py` | Telemetry/statistics pane |
 | `progress_view.py` | Progress pane |
 | `input_reader.py` | Input reading |
+| `input_text.py` | The text of the command bar — what is on the screen of it, and where the cursor is |
+| `hotkeys.py` | The table of the bindings — the keys of the command bar and the hot-keys of the panes |
+| `pane_scroll.py` | The scroll of a pane, and the window that follows the work |
 | `state_bridge.py` | Shared state bridge |
+| `terminal_size.py` | The size of the terminal, asked for instead of believed |
+| `log_routing.py` | Where the log of the TUI goes while the TUI owns the screen |
+| `path_display.py` | The paths on the screen — the home of the operator is a `~` |
+
+The **hot-keys are one table**, in `hotkeys.py` — the keys of the command bar and the hot-keys of
+the panes live together, and the `\keys` screen is rendered from it. A key list that is a copy is a
+copy that goes stale. The [TUI](TUI) page has the keys at a glance.
 
 ---
 

@@ -22,6 +22,7 @@ there is no cloud API fallback.
 | [Configuration](Configuration) | LLM, database, cache, statistics, HITL, context guard |
 | [Toolkits](Toolkits) | Every toolkit and what it can do |
 | [Usage](Usage) | Runtime commands, chat sessions, router and Shodan commands |
+| [TUI](TUI) | The multi-window console — the panes, the hot-keys, and how a binding is changed |
 | [Architecture](Architecture) | Orchestrators, components, event flow, project layout |
 | [Database](Database) | PostgreSQL setup, the schema, and Sqitch migrations |
 | [Contributing](Contributing) | Branching, commit style, the development workflow |
@@ -69,7 +70,7 @@ Then just ask for something:
 | **Optional context guard** | `--context-guard-on` trims the prompt to the model's real window. Off by default. |
 | **Per-request statistics** | Token usage, timing, tool calls and errors, rendered with Rich. |
 | **Project awareness** | Register projects, get tool recommendations and per-project context injected into the prompt. |
-| **Multi-window TUI** | `agent-torvalds-mw.py` — a multi-pane Rich console with parallel workflows. |
+| **Multi-window TUI** | `agent-torvalds-mw.py` — a multi-pane Rich console with parallel workflows, with panes that scroll and panes that hide. See the [TUI](TUI) page. |
 | **One-command installation** | `deploy/deploy-torvalds.sh` — the system packages, the virtual environment, Ollama, the database and the `.env`, on a machine that does not have Python yet. See the [Deployment](Deployment) page. |
 | **Router control** | MikroTik RouterOS over SSH, with risk-classified writes and approval for destructive changes. |
 
@@ -98,5 +99,6 @@ Then just ask for something:
 | Local LLM setup | [docs/ollama-setup.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/ollama-setup.md) |
 | MikroTik RouterOS Toolkit | [docs/mikrotik-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/mikrotik-toolkit.md) |
 | Shodan Toolkit | [docs/shodan-toolkit.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/docs/shodan-toolkit.md) |
+| The hot-keys of the TUI | [docs/tui/hotkeys.md](https://github.com/KostiantynBushko/agent-torvalds/blob/feature/tui-hotkeys/docs/tui/hotkeys.md) |
 | The development rules | [DEVELOPMENT_RULES.md](https://github.com/KostiantynBushko/agent-torvalds/blob/master/DEVELOPMENT_RULES.md) |
 | License | MIT |
