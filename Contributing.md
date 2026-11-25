@@ -143,7 +143,7 @@ git diff --stat             # the summary shown to the operator before a commit
 | `investigate/` | Investigation reports and proposals |
 | `wiki/` | The GitHub wiki — see the [Home](Home) page for the page map |
 | `CHANGELOG.md` | The version history |
-| `DEVELOPMENT_RULES.md` | The development workflow and its history |
+| `DEVELOPMENT_RULES.md` | The rules of a change to the codebase |
 
 ---
 
