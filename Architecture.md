@@ -15,7 +15,6 @@ The pages of this wiki: [Home](Home) · [Installation](Installation) · [Deploym
 |---|---|
 | `agent-torvalds.py` | The classic single-window REPL orchestrator. |
 | `agent-torvalds-mw.py` | The multi-window TUI — a multi-pane Rich console with parallel workflows. |
-| `agent-torvalds-cpp.py` | The C++ toolkit integration variant. |
 
 Both Python orchestrators build the same system prompt and share the same toolkits, components and
 command registry. The multi-window agent was aligned with the classic orchestrator so the two stay
@@ -80,7 +79,6 @@ behaviour is identical in every run.
 agent-torvalds/
 ├── agent-torvalds.py            # Main orchestrator (the classic REPL agent)
 ├── agent-torvalds-mw.py         # Multi-window console agent (Rich TUI)
-├── agent-torvalds-cpp.py        # C++ toolkit integration
 ├── agent_cache_system.py        # Persistent cache for operational context
 ├── agent_tool_retriever.py      # On-demand semantic tool loading
 ├── agent_tool_selection.py      # Interactive tool category selection
