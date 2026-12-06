@@ -24,6 +24,7 @@ can be avoided) plus a thin adapter that exposes the functions to the agent.
 | **Math** | [`toolkits/math-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/math-toolkit/) | Dependency-free numerical operations |
 | **MikroTik RouterOS** | [`toolkits/MikroTik-RouterOS/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/MikroTik-RouterOS/) | Router inspection and configuration over SSH, with a gated write path |
 | **Shodan** | [`toolkits/shodan-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/shodan-toolkit/) | Internet-exposure reconnaissance — host search, ports, DNS, honeypots |
+| **MCP** | [`toolkits/mcp-toolkit/`](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/mcp-toolkit/) | Reaches any program that speaks the Model Context Protocol — the Unreal Engine Editor, a filesystem, a database |
 
 Each has its own README with the full function reference — the **Path** column links to the
 folder, and the folder's README is the reference. Two of them have an end-user guide as well:
