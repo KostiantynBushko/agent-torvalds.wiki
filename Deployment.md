@@ -140,5 +140,6 @@ command does not run at all.
 ## See also
 
 - [Installation](Installation) — the manual installation, step by step
+- [Windows](Windows) — the manual installation on Windows 11
 - [Configuration](Configuration) — the environment variables the agent reads
 - [Architecture](Architecture) — where the script and the folder sit in the project

@@ -19,6 +19,7 @@ there is no cloud API fallback.
 |---|---|
 | [Installation](Installation) | Clone, virtualenv, dependencies, Ollama, models |
 | [Deployment](Deployment) | The one-command install: the script, its phases, its `.env` |
+| [Windows](Windows) | Installing and running on Windows 11 — what works, and what does not |
 | [Configuration](Configuration) | LLM, database, cache, statistics, HITL, context guard |
 | [Toolkits](Toolkits) | Every toolkit and what it can do |
 | [Usage](Usage) | Runtime commands, chat sessions, router and Shodan commands |

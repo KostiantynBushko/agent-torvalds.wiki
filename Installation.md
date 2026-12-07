@@ -27,6 +27,9 @@ cd agent-torvalds
 > **Or let the script do the whole thing.** `deploy/deploy-torvalds.sh` performs the system packages,
 > the virtual environment, Ollama with the models and a starter `.env` in one pass — on a machine
 > that does not have Python either. See the [Deployment](Deployment) page.
+>
+> **On Windows 11**, the script does not run — it is bash. The steps above are the installation
+> there, and the [Windows](Windows) page says what works and what does not.
 
 ---
 
