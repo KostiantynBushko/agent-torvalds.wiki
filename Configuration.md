@@ -176,6 +176,43 @@ always an error.
 
 ---
 
+## MCP
+
+The MCP servers live in a file of their own, next to the configuration of the agent:
+
+| Platform | Path |
+|---|---|
+| Linux and the BSDs | `~/.config/torvalds/mcp.toml` |
+| macOS | `~/Library/Application Support/torvalds/mcp.toml` |
+| Windows | `%APPDATA%\torvalds\mcp.toml` |
+
+The file is **optional** — without it the agent has no MCP tools and runs as it does today. The
+absence of the file *is* the "off" state.
+
+```toml
+[[servers]]
+name = "example"
+transport = "http"                 # http | stdio | sse
+url = "http://127.0.0.1:8000/mcp"
+timeout = 120
+enabled = true
+description = "An example server: the tasks it keeps, the projects they belong to."
+```
+
+| Setting | How |
+|---|---|
+| The file of the servers | `~/.config/torvalds/mcp.toml`, or `TORVALDS_MCP_CONFIG` for another one |
+| The transports | `http`, `stdio` or `sse` |
+| The `description` of a server | One sentence — it is what lets the retriever find the tools of the server |
+
+A server that is not running is a **warning**, not a failed boot: the agent starts, the tools of the
+other servers are there, and the log says which server did not answer and why.
+
+See the [MCP Toolkit README](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/mcp-toolkit/README.md)
+for the module reference.
+
+---
+
 ## Cache and statistics
 
 | Setting | How |
@@ -193,6 +230,7 @@ always an error.
 | `TORVALDS_HITL_TIMEOUT` | HITL timeout in seconds |
 | `SHODAN_API_KEY` | Shodan API key |
 | `GITHUB_TOKEN` | GitHub API token for the GitHub toolkit |
+| `TORVALDS_MCP_CONFIG` | The file of the MCP servers |
 
 The **complete** reference is in the
 [README's configuration section](https://github.com/KostiantynBushko/agent-torvalds#configuration).

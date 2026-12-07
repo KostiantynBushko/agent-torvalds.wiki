@@ -115,6 +115,19 @@ The tests run in the CI, through the same gate as everything else.
 
 ---
 
+## The MCP servers
+
+The deployment script does **not** create the file of the MCP servers, and that is deliberate: the
+file is optional, and its absence *is* the "off" state. An agent without it has no MCP tools and
+runs exactly as it does today.
+
+The file is written by hand, next to the configuration of the agent — `~/.config/torvalds/mcp.toml`
+on Linux, `~/Library/Application Support/torvalds/mcp.toml` on macOS,
+`%APPDATA%\torvalds\mcp.toml` on Windows. The [Configuration](Configuration) page carries the
+fields and an example.
+
+---
+
 ## The log
 
 The script logs to `/var/log/torvalds-deploy.log`, which only root may create. The file is made
