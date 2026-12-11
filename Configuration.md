@@ -208,6 +208,11 @@ description = "An example server: the tasks it keeps, the projects they belong t
 A server that is not running is a **warning**, not a failed boot: the agent starts, the tools of the
 other servers are there, and the log says which server did not answer and why.
 
+The servers are **not** a category of the startup tool selection menu. The file of the servers is the
+choice of the operator, and the menu asks a different question — which toolkits to load. The tools of
+the servers are therefore always with the agent, and the menu shows the categories of the other
+toolkits only.
+
 See the [MCP Toolkit README](https://github.com/KostiantynBushko/agent-torvalds/blob/master/toolkits/mcp-toolkit/README.md)
 for the module reference.
 
